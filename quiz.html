@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz • Rubens X Cars</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="menu">
+
+        <h1>Rubens X Cars</h1>
+        <p>Velocidade • Luxo • Potência</p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="comparador.html">Comparador</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="contato.html">Contato</a>
+
+            <button class="botao-menu" onclick="mudarTema()">
+                🌙 / ☀️
+            </button>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="quiz">
+
+            <h1>Quiz Automobilístico</h1>
+
+            <p>Teste seus conhecimentos sobre supercarros!</p>
+
+            <form id="formQuiz">
+
+                <div class="pergunta">
+
+                    <h3>1. Qual carro possui motor W16?</h3>
+
+                    <label>
+                        <input type="radio" name="q1" value="a">
+                        Ferrari
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q1" value="b">
+                        Bugatti
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q1" value="c">
+                        Porsche
+                    </label>
+
+                </div>
+
+                <div class="pergunta">
+
+                    <h3>2. Qual marca possui um touro como símbolo?</h3>
+
+                    <label>
+                        <input type="radio" name="q2" value="a">
+                        Lamborghini
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q2" value="b">
+                        Ferrari
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q2" value="c">
+                        Bugatti
+                    </label>
+
+                </div>
+
+                <div class="pergunta">
+
+                    <h3>3. Qual dessas marcas é alemã?</h3>
+
+                    <label>
+                        <input type="radio" name="q3" value="a">
+                        Ferrari
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q3" value="b">
+                        Lamborghini
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q3" value="c">
+                        Porsche
+                    </label>
+
+                </div>
+
+                <div class="pergunta">
+
+                    <h3>4. Qual é o símbolo da Ferrari?</h3>
+
+                    <label>
+                        <input type="radio" name="q4" value="a">
+                        Touro
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q4" value="b">
+                        Cavalo
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q4" value="c">
+                        Leão
+                    </label>
+
+                </div>
+
+                <div class="pergunta">
+
+                    <h3>5. Qual é o carro mais veloz do catálogo?</h3>
+
+                    <label>
+                        <input type="radio" name="q5" value="a">
+                        Bugatti Chiron
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q5" value="b">
+                        Ferrari 488
+                    </label>
+
+                    <label>
+                        <input type="radio" name="q5" value="c">
+                        Porsche 911 Turbo
+                    </label>
+
+                </div>
+
+                <button type="button" onclick="corrigirQuiz()">
+                    Ver resultado
+                </button>
+
+                <button type="reset"
+                    onclick="document.getElementById('resultadoQuiz').textContent = ''">
+                    Jogar novamente
+                </button>
+
+                <p id="resultadoQuiz"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Rubens X Cars • Quiz Automobilístico
+    </footer>
+
+</body>
+
+  </html>
+  
