@@ -598,4 +598,228 @@ ul {
         border-color: #ff0000;
         box-shadow: 0 15px 35px rgba(220, 0, 0, 0.5);
     }
+    
+/* MENU SUSPENSO */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.botao-menu {
+    background: #540404;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.botao-menu:hover {
+    background: #f90505;
+}
+
+.dropdown-conteudo {
+    display: none;
+    position: absolute;
+    background: #111;
+    min-width: 160px;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 100;
+    box-shadow: 0 5px 15px #0005;
+}
+
+.dropdown-conteudo a {
+    display: block;
+    text-align: center;
+}
+
+.dropdown-conteudo.aberto {
+    display: block;
+}
+
+/* BARRA DE PESQUISA */
+
+.pesquisa {
+    text-align: center;
+    padding: 25px 15px 0;
+}
+
+.pesquisa h2 {
+    color: #a00000;
+}
+
+.pesquisa input {
+    width: 90%;
+    max-width: 450px;
+    padding: 15px;
+    border: 2px solid #a00000;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* MODO ESCURO */
+
+body.escuro {
+    background: #151515;
+    color: white;
+}
+
+body.escuro .carro {
+    background: #252525;
+    color: white;
+}
+
+body.escuro .carro h2,
+body.escuro .info h1,
+body.escuro .info h2,
+body.escuro .hero-carro h1,
+body.escuro .logo h1,
+body.escuro .logo h2,
+body.escuro .pesquisa h2 {
+    color: #ff5555;
+}
+
+body.escuro .pesquisa input {
+    background: #252525;
+    color: white;
+}
+
+body.escuro .carro a {
+    color: white;
+}
+
+/* COMPARADOR E QUIZ */
+
+.comparador,
+.quiz {
+    background: #351313;
+    color: white;
+    padding: 25px;
+    margin: 25px auto;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0004;
+}
+
+.comparador {
+    text-align: center;
+}
+
+.comparador h1,
+.quiz h1 {
+    color: #ff5555;
+    text-align: center;
+}
+
+.comparador select {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.comparador button,
+.quiz button {
+    background: #a00000;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.comparador button:hover,
+.quiz button:hover {
+    background: #f90505;
+}
+
+#resultadoComparacao {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.comparador table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+}
+
+.comparador th,
+.comparador td {
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+.comparador th {
+    background: #a00000;
+    color: white;
+}
+
+/* PERGUNTAS DO QUIZ */
+
+.pergunta {
+    background: #241010;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.pergunta label {
+    display: block;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+#resultadoQuiz {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #ff7777;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+
+    .dropdown {
+        width: 100%;
+    }
+
+    .dropdown-conteudo {
+        position: static;
+        width: 100%;
+    }
+
+    .botao-menu {
+        width: 95%;
+    }
+
+    .comparador,
+    .quiz {
+        padding: 15px;
+        width: 95%;
+    }
+
+    .comparador th,
+    .comparador td {
+        padding: 8px;
+        font-size: 13px;
+    }
+    }
+    
     }
