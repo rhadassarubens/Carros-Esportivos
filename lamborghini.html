@@ -11,20 +11,52 @@
 
 <body>
 
-    <header class="menu">
-        <h1>Rubens X Cars</h1>
-        <p>Velocidade • Luxo • Potência</p>
-        <br>
+    
+<header class="menu">
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="ferrari.html">Ferrari</a>
-            <a href="porsche.html">Porsche</a>
-            <a href="bugatti.html">Bugatti</a>
-            <a href="sobre.html">Sobre</a>
-            <a href="contato.html">Contato</a>
-        </nav>
-    </header>
+    <h1>Rubens X Cars</h1>
+    <p>Velocidade • Luxo • Potência</p>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <div class="dropdown">
+
+            <button class="botao-menu" onclick="abrirMenu()">
+                Carros ▾
+            </button>
+
+            <div id="menuCarros" class="dropdown-conteudo">
+
+                <a href="ferrari.html">Ferrari</a>
+
+                <a href="porsche.html">Porsche</a>
+
+                <a href="lamborghini.html">Lamborghini</a>
+
+                <a href="bugatti.html">Bugatti</a>
+
+            </div>
+
+        </div>
+
+        <a href="comparador.html">Comparador</a>
+
+        <a href="quiz.html">Quiz</a>
+
+        <a href="sobre.html">Sobre</a>
+
+        <a href="contato.html">Contato</a>
+
+        <button class="botao-menu" onclick="mudarTema()">
+            🌙 / ☀️
+        </button>
+
+    </nav>
+
+</header>
+
 
     <main>
 
