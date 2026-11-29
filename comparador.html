@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparador • Rubens X Cars</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="menu">
+        <h1>Rubens X Cars</h1>
+        <p>Velocidade • Luxo • Potência</p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="quiz.html">Quiz</a>
+            <a href="sobre.html">Sobre</a>
+            <a href="contato.html">Contato</a>
+
+            <button class="botao-menu" onclick="mudarTema()">
+                🌙 / ☀️
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="comparador">
+
+            <h1>Comparador de Carros</h1>
+
+            <p>Escolha dois carros e compare suas características.</p>
+
+            <label for="carro1">Primeiro carro:</label>
+
+            <br>
+
+            <select id="carro1">
+                <option value="ferrari">Ferrari 488</option>
+                <option value="porsche">Porsche 911 Turbo</option>
+                <option value="lamborghini">Lamborghini Aventador</option>
+                <option value="bugatti">Bugatti Chiron</option>
+            </select>
+
+            <br>
+
+            <label for="carro2">Segundo carro:</label>
+
+            <br>
+
+            <select id="carro2">
+                <option value="bugatti">Bugatti Chiron</option>
+                <option value="ferrari">Ferrari 488</option>
+                <option value="porsche">Porsche 911 Turbo</option>
+                <option value="lamborghini">Lamborghini Aventador</option>
+            </select>
+
+            <br>
+
+            <button onclick="compararCarros()">
+                Comparar carros
+            </button>
+
+            <div id="resultadoComparacao"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Rubens X Cars • Comparador
+    </footer>
+
+</body>
+
+</html>
