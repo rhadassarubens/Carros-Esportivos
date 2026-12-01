@@ -1,4 +1,4 @@
-/* CONFIGURAÇÕES GERAIS */
+/* Configurações gerais */
 
 * {
     box-sizing: border-box;
@@ -24,6 +24,11 @@ main {
     flex: 1;
 }
 
+/* Listas */
+
+ul {
+    line-height: 1.8;
+}
 
 /* Menu */
 
@@ -67,6 +72,173 @@ main {
     transform: translateY(-3px);
 }
 
+/* Menu em tablets */
+@media (max-width: 768px) {
+
+    .menu nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu nav a {
+        margin: 4px;
+        padding: 9px 12px;
+    }
+}
+
+/* Menu em celulares */
+@media (max-width: 480px) {
+
+    .menu nav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        margin-top: 15px;
+    }
+
+    .menu nav a {
+        display: block;
+        margin: 4px 0;
+        padding: 10px;
+    }
+}
+
+/* Redução de animações do menu */
+@media (prefers-reduced-motion: reduce) {
+    .menu nav a {
+        transition: none;
+    }
+}
+
+/* Menu suspenso */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.botao-menu {
+    background: #540404;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.botao-menu:hover {
+    background: #f90505;
+}
+
+.dropdown-conteudo {
+    display: none;
+    position: absolute;
+    background: #111;
+    min-width: 160px;
+    border-radius: 10px;
+    padding: 10px;
+    z-index: 100;
+    box-shadow: 0 5px 15px #0005;
+}
+
+.dropdown-conteudo a {
+    display: block;
+    text-align: center;
+}
+
+.dropdown-conteudo.aberto {
+    display: block;
+}
+
+/* Menu em telas pequenas */
+@media (max-width: 480px) {
+    .dropdown {
+        width: 100%;
+    }
+
+    .dropdown-conteudo {
+        position: static;
+        width: 100%;
+    }
+
+    .botao-menu {
+        width: 95%;
+    }
+
+}
+
+/* Ajustes de alinhamento e tamanho do menu */
+
+.menu nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.menu nav a,
+.menu nav .botao-menu {
+    display: inline-block;
+    background: #540404;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    margin: 0;
+    width: auto;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu nav a:hover,
+.menu nav .botao-menu:hover {
+    background: #f90505;
+}
+
+.menu nav .dropdown {
+    position: relative;
+    width: auto;
+}
+
+.menu nav .dropdown-conteudo {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background: #111;
+    padding: 10px;
+    border-radius: 12px;
+    z-index: 1000;
+}
+
+.menu nav .dropdown-conteudo a {
+    display: block;
+    margin: 5px 0;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+
+    .menu nav {
+        gap: 8px;
+    }
+
+    .menu nav a,
+    .menu nav .botao-menu {
+        font-size: 13px;
+        padding: 10px 13px;
+    }
+}
 
 /* Banner */
 
@@ -90,6 +262,29 @@ main {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
 }
 
+/* Barra de pesquisa */
+
+.pesquisa {
+    text-align: center;
+    padding: 25px 15px 0;
+}
+
+.pesquisa h2 {
+    color: #a00000;
+}
+
+.pesquisa input {
+    width: 90%;
+    max-width: 450px;
+    padding: 15px;
+    border: 2px solid #a00000;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+[hidden] {
+    display: none !important;
+}
 
 /* Cards da home */
 
@@ -148,6 +343,39 @@ main {
     text-decoration: none;
 }
 
+/* Redução de animações dos cards */
+@media (prefers-reduced-motion: reduce) {
+    .carro {
+        transition: none;
+    }
+}
+
+/* Contorno vermelho dos cards */
+.carro {
+    border: 2px solid #d00000;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+/* Destaque ao passar o mouse */
+.carro:hover {
+    border-color: #ff0000;
+    box-shadow: 0 15px 35px rgba(220, 0, 0, 0.45);
+}
+
+/* Movimento ao tocar no celular */
+@media (hover: none) and (pointer: coarse) {
+    .carro:active {
+        transform: perspective(900px)
+                   rotateX(3deg)
+                   rotateY(-3deg)
+                   scale(1.03);
+
+        border-color: #ff0000;
+        box-shadow: 0 15px 35px rgba(220, 0, 0, 0.5);
+    }
+}
 
 /* Página dos carros */
 
@@ -188,8 +416,38 @@ main {
     line-height: 1.5;
 }
 
+/* Bugatti */
 
-/* História das logos*/
+.hero-carro {
+    text-align: center;
+    padding: 30px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.hero-carro h1 {
+    color: #a00000;
+    font-size: 32px;
+}
+
+.hero-carro img {
+    width: 90%;
+    max-width: 700px;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero-carro p {
+    font-size: 18px;
+    line-height: 1.7;
+    text-align: justify;
+}
+
+/* História das logos */
 
 .logo {
     text-align: center;
@@ -222,39 +480,6 @@ main {
     text-align: justify;
 }
 
-
-/* Bugatti */
-
-.hero-carro {
-    text-align: center;
-    padding: 30px 20px;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.hero-carro h1 {
-    color: #a00000;
-    font-size: 32px;
-}
-
-.hero-carro img {
-    width: 90%;
-    max-width: 700px;
-    height: 350px;
-    object-fit: cover;
-    display: block;
-    margin: 20px auto;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-
-.hero-carro p {
-    font-size: 18px;
-    line-height: 1.7;
-    text-align: justify;
-}
-
-
 /* Fichas e seções */
 
 .ficha-tecnica,
@@ -281,7 +506,6 @@ main {
 .objetivos p {
     line-height: 1.6;
 }
-
 
 /* Formulário */
 
@@ -334,8 +558,7 @@ main {
     line-height: 1.5;
 }
 
-
-/* BOTÃO VOLTAR */
+/* Botão voltar */
 
 .voltar {
     display: inline-block;
@@ -351,6 +574,131 @@ main {
     text-decoration: underline;
 }
 
+/* Comparador e quiz */
+
+.comparador,
+.quiz {
+    background: #351313;
+    color: white;
+    padding: 25px;
+    margin: 25px auto;
+    width: 90%;
+    max-width: 800px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0004;
+}
+
+.comparador {
+    text-align: center;
+}
+
+.comparador h1,
+.quiz h1 {
+    color: #ff5555;
+    text-align: center;
+}
+
+.comparador select {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.comparador button,
+.quiz button {
+    background: #a00000;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.comparador button:hover,
+.quiz button:hover {
+    background: #f90505;
+}
+
+#resultadoComparacao {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.comparador table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+}
+
+.comparador th,
+.comparador td {
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+.comparador th {
+    background: #a00000;
+    color: white;
+}
+
+/* Perguntas do quiz */
+
+.pergunta {
+    background: #241010;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.pergunta label {
+    display: block;
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+#resultadoQuiz {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    color: #ff7777;
+}
+
+/* Modo escuro */
+
+body.escuro {
+    background: #151515;
+    color: white;
+}
+
+body.escuro .carro {
+    background: #252525;
+    color: white;
+}
+
+body.escuro .carro h2,
+body.escuro .info h1,
+body.escuro .info h2,
+body.escuro .hero-carro h1,
+body.escuro .logo h1,
+body.escuro .logo h2,
+body.escuro .pesquisa h2 {
+    color: #ff5555;
+}
+
+body.escuro .pesquisa input {
+    background: #252525;
+    color: white;
+}
+
+body.escuro .carro a {
+    color: white;
+}
 
 /* Footer */
 
@@ -366,14 +714,6 @@ main {
     margin: 5px;
 }
 
-
-/* Listas */
-
-ul {
-    line-height: 1.8;
-}
-
-
 /* Tablets */
 
 @media (max-width: 768px) {
@@ -384,17 +724,6 @@ ul {
 
     .menu h1 {
         font-size: 28px;
-    }
-
-    .menu nav {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .menu nav a {
-        margin: 4px;
-        padding: 9px 12px;
     }
 
     .banner {
@@ -436,7 +765,6 @@ ul {
     }
 }
 
-
 /* Celulares */
 
 @media (max-width: 480px) {
@@ -451,21 +779,6 @@ ul {
 
     .menu p {
         font-size: 14px;
-    }
-
-    /* Menu vertical */
-
-    .menu nav {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        margin-top: 15px;
-    }
-
-    .menu nav a {
-        display: block;
-        margin: 4px 0;
-        padding: 10px;
     }
 
     /* Banner */
@@ -560,255 +873,8 @@ ul {
     }
 }
 
-
-/* Acessibilidade: reduzir animações */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .carro,
-    .menu nav a,
-    .contato button {
-        transition: none;
-    }
-
-}
-
-/* Contorno vermelho dos cards */
-.carro {
-    border: 2px solid #d00000;
-    transition: transform 0.25s ease,
-                box-shadow 0.25s ease,
-                border-color 0.25s ease;
-}
-
-/* Destaque ao passar o mouse */
-.carro:hover {
-    border-color: #ff0000;
-    box-shadow: 0 15px 35px rgba(220, 0, 0, 0.45);
-}
-
-/* Movimento ao tocar no celular */
-@media (hover: none) and (pointer: coarse) {
-    .carro:active {
-        transform: perspective(900px)
-                   rotateX(3deg)
-                   rotateY(-3deg)
-                   scale(1.03);
-
-        border-color: #ff0000;
-        box-shadow: 0 15px 35px rgba(220, 0, 0, 0.5);
-    }
-    
-/* MENU SUSPENSO */
-
-.dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-.botao-menu {
-    background: #540404;
-    color: white;
-    border: none;
-    border-radius: 20px;
-    padding: 10px 15px;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
-    margin: 5px;
-}
-
-.botao-menu:hover {
-    background: #f90505;
-}
-
-.dropdown-conteudo {
-    display: none;
-    position: absolute;
-    background: #111;
-    min-width: 160px;
-    border-radius: 10px;
-    padding: 10px;
-    z-index: 100;
-    box-shadow: 0 5px 15px #0005;
-}
-
-.dropdown-conteudo a {
-    display: block;
-    text-align: center;
-}
-
-.dropdown-conteudo.aberto {
-    display: block;
-}
-
-/* BARRA DE PESQUISA */
-
-.pesquisa {
-    text-align: center;
-    padding: 25px 15px 0;
-}
-
-.pesquisa h2 {
-    color: #a00000;
-}
-
-.pesquisa input {
-    width: 90%;
-    max-width: 450px;
-    padding: 15px;
-    border: 2px solid #a00000;
-    border-radius: 25px;
-    font-size: 16px;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-/* MODO ESCURO */
-
-body.escuro {
-    background: #151515;
-    color: white;
-}
-
-body.escuro .carro {
-    background: #252525;
-    color: white;
-}
-
-body.escuro .carro h2,
-body.escuro .info h1,
-body.escuro .info h2,
-body.escuro .hero-carro h1,
-body.escuro .logo h1,
-body.escuro .logo h2,
-body.escuro .pesquisa h2 {
-    color: #ff5555;
-}
-
-body.escuro .pesquisa input {
-    background: #252525;
-    color: white;
-}
-
-body.escuro .carro a {
-    color: white;
-}
-
-/* COMPARADOR E QUIZ */
-
-.comparador,
-.quiz {
-    background: #351313;
-    color: white;
-    padding: 25px;
-    margin: 25px auto;
-    width: 90%;
-    max-width: 800px;
-    border-radius: 15px;
-    box-shadow: 0 5px 15px #0004;
-}
-
-.comparador {
-    text-align: center;
-}
-
-.comparador h1,
-.quiz h1 {
-    color: #ff5555;
-    text-align: center;
-}
-
-.comparador select {
-    width: 100%;
-    max-width: 300px;
-    padding: 12px;
-    margin: 10px 0;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-.comparador button,
-.quiz button {
-    background: #a00000;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 12px 20px;
-    cursor: pointer;
-    font-size: 16px;
-    margin: 10px 0;
-}
-
-.comparador button:hover,
-.quiz button:hover {
-    background: #f90505;
-}
-
-#resultadoComparacao {
-    overflow-x: auto;
-    margin-top: 20px;
-}
-
-.comparador table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    color: black;
-}
-
-.comparador th,
-.comparador td {
-    padding: 12px;
-    border: 1px solid #ccc;
-}
-
-.comparador th {
-    background: #a00000;
-    color: white;
-}
-
-/* PERGUNTAS DO QUIZ */
-
-.pergunta {
-    background: #241010;
-    padding: 15px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
-
-.pergunta label {
-    display: block;
-    padding: 8px 0;
-    cursor: pointer;
-}
-
-#resultadoQuiz {
-    font-size: 20px;
-    font-weight: bold;
-    text-align: center;
-    color: #ff7777;
-}
-
-/* RESPONSIVIDADE */
-
+/* Comparador e quiz em telas pequenas */
 @media (max-width: 480px) {
-
-    .dropdown {
-        width: 100%;
-    }
-
-    .dropdown-conteudo {
-        position: static;
-        width: 100%;
-    }
-
-    .botao-menu {
-        width: 95%;
-    }
-
     .comparador,
     .quiz {
         padding: 15px;
@@ -820,75 +886,11 @@ body.escuro .carro a {
         padding: 8px;
         font-size: 13px;
     }
-
-}
-    
-/* CORREÇÃO DO MENU */
-
-.menu nav {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin-top: 20px;
 }
 
-.menu nav a,
-.menu nav .botao-menu {
-    display: inline-block;
-    background: #540404;
-    color: white;
-    text-decoration: none;
-    padding: 10px 16px;
-    border-radius: 25px;
-    font-size: 15px;
-    font-weight: bold;
-    border: none;
-    margin: 0;
-    width: auto;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.menu nav a:hover,
-.menu nav .botao-menu:hover {
-    background: #f90505;
-}
-
-.menu nav .dropdown {
-    position: relative;
-    width: auto;
-}
-
-.menu nav .dropdown-conteudo {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 160px;
-    background: #111;
-    padding: 10px;
-    border-radius: 12px;
-    z-index: 1000;
-}
-
-.menu nav .dropdown-conteudo a {
-    display: block;
-    margin: 5px 0;
-    text-align: center;
-}
-
-@media (max-width: 480px) {
-
-    .menu nav {
-        gap: 8px;
-    }
-
-    .menu nav a,
-    .menu nav .botao-menu {
-        font-size: 13px;
-        padding: 10px 13px;
+/* Acessibilidade: reduzir animações */
+@media (prefers-reduced-motion: reduce) {
+    .contato button {
+        transition: none;
     }
 }
-    
